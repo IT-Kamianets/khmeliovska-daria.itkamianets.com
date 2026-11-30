@@ -145,14 +145,14 @@ small {
   background:var(--paper)
 }
 .monogram {
-  font:600 37px/.9 var(--serif);
-  letter-spacing:-4px;
-  text-decoration:none;
-  color:var(--wine);
-  padding-right:5px
+  display:inline-flex;
+  flex-shrink:0;
+  align-items:center;
+  text-decoration:none
 }
-.monogram span {
-  letter-spacing:0
+.monogram img {
+  width:44px;
+  height:44px
 }
 nav {
   display:flex;
@@ -622,7 +622,6 @@ dd span {
 }
 .philosophy-mark {
   display:block;
-  font:500 32px/1 var(--serif);
   margin-top:35px
 }
 .contact {
@@ -841,8 +840,9 @@ footer p {
     padding:0 6vw;
     gap:15px
   }
-  .monogram {
-    font-size:33px
+  .monogram img {
+    width:40px;
+    height:40px
   }
   .header-actions {
     gap:20px
@@ -1216,4 +1216,40 @@ html[lang="uk"] .hero-bottom {grid-template-columns:1fr 1.35fr auto}
 @media(max-width:600px) {
   html[lang="uk"] .hero-note {max-width:none;text-align:right}
   html[lang="uk"] .hero-note em {font-size:21px;white-space:nowrap}
+}
+
+.philosophy-mark img {width:52px;height:52px;margin-inline:auto;border:1px solid #e4b2bd;border-radius:50%}
+.record img {width:44px;height:44px;flex-shrink:0}
+
+/* A continuous double film strip; one group is exactly one animation cycle. */
+.film-track {display:flex;width:100%;min-width:0;animation:film-travel 22s linear infinite paused}
+.film-group {display:flex;flex:0 0 100%;gap:12px;padding-right:12px;min-width:0}
+.film-group .film-window {min-width:0}
+.film-art::before,.film-art::after {animation:film-perforations 1.8s linear infinite paused}
+.record {animation:record-turn 18s linear infinite paused}
+.motion-running .film-track,
+.motion-running .record,
+.motion-running .film-art::before,
+.motion-running .film-art::after {animation-play-state:running}
+@keyframes record-turn {from {rotate:0deg} to {rotate:360deg}}
+@keyframes film-travel {from {transform:translateX(0)} to {transform:translateX(-100%)}}
+@keyframes film-perforations {from {background-position-x:0} to {background-position-x:-34px}}
+@media(max-width:600px) {.film-group {gap:8px;padding-right:8px}}
+@media(prefers-reduced-motion:reduce) {
+  .film-track,.record,.film-art::before,.film-art::after {animation:none!important}
+}
+
+/* Keep the next section below the opening viewport without clipping hero content. */
+:root {--header-height:92px}
+.hero {
+  min-height:calc(100vh - var(--header-height));
+  min-height:calc(100svh - var(--header-height));
+  display:flex;
+  flex-direction:column;
+}
+.hero > * {flex-shrink:0}
+.hero-art {width:100%}
+.hero-bottom {margin-top:auto}
+@media(max-width:900px) {
+  :root {--header-height:80px}
 }

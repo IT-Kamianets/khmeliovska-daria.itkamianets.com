@@ -26,6 +26,24 @@
     mobile.addEventListener('change', () => setMenu(false));
     document.addEventListener('languagechange', () => setMenu(menu.getAttribute('aria-expanded') === 'true'));
   }
+  const interests = document.querySelector('#interests');
+  if (interests) {
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = !('IntersectionObserver' in window);
+    const updateMotion = () => {
+      interests.classList.toggle('motion-running', visible && !reducedMotion.matches && !document.hidden);
+    };
+    reducedMotion.addEventListener('change', updateMotion);
+    document.addEventListener('visibilitychange', updateMotion);
+    if ('IntersectionObserver' in window) {
+      const motionObserver = new IntersectionObserver(entries => {
+        visible = entries.some(entry => entry.isIntersecting);
+        updateMotion();
+      });
+      motionObserver.observe(interests.querySelector('.interest-collage'));
+    }
+    updateMotion();
+  }
   const year = document.querySelector('#year');
   if (year) year.textContent = new Date().getFullYear();
   if ('IntersectionObserver' in window) {

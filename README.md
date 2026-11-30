@@ -1,58 +1,103 @@
 # Daria Khmeliovska — Between Logic and Art
 
-A Ukrainian/English, single-page personal portfolio exploring the intersection of computer science, mathematics, graphic design and creative interests. The visual direction, **A study in contrasts**, combines expressive typography with original mathematical ribbon illustrations and cinematic compositions. See [DESIGN.md](DESIGN.md) for the three concepts and design decisions.
+A completed bilingual personal portfolio built with HTML, CSS and vanilla JavaScript. It brings together computer science, mathematics, graphic design and creative interests in a single-page editorial experience.
+
+The visual concept, **A study in contrasts**, combines expressive typography, original ribbon illustrations and cinematic compositions. The Ukrainian version uses the name **Дар’я Хмельовська**.
+
+## Features
+
+- Full-height opening section: About begins below the first viewport.
+- About and education: third-year student, specialty 122 Computer Science, Faculty of Physics and Mathematics, Kamianets-Podilskyi Ivan Ohiienko National University.
+- Skills, interests, projects, personal philosophy and contact sections.
+- Ukrainian/English switching with saved language preference and localized metadata and accessibility labels.
+- Light and dark themes with system-preference detection and saved visitor choice.
+- Responsive navigation, active section indicators, Escape-key menu closing and back-to-top links.
+- Continuously rotating vinyl record and seamlessly scrolling film strip. Motion pauses when the interests composition is offscreen or the browser tab is hidden, and respects reduced-motion preferences.
+- A shared circular DK icon across the header, footer, illustrations and 404 page.
+- Self-hosted fonts and local SVG assets, with no third-party runtime requests.
+- Custom bilingual 404 page and metadata for the configured domain.
+
+The website implementation is complete. Its current content includes an illustrated portrait placeholder, a projects empty state and a contact section awaiting public links; these can be updated independently of the implementation.
 
 ## Run locally
 
-From this folder:
+From the repository root:
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8000. No installation or build step is required.
+Open [the local website](http://127.0.0.1:8000/). No dependency installation or build step is required.
 
-## Technologies and structure
+## Technology
 
-HTML5, CSS Grid/Flexbox/custom properties, and vanilla JavaScript. No frameworks, npm packages, backend, analytics, remote assets or contact-form services.
+HTML5, CSS Grid, Flexbox, CSS custom properties and vanilla JavaScript. The website requires no framework, package manager, backend or contact-form service.
 
-- `index.html`: semantic content, navigation and social metadata.
-- `css/style.css`: local fonts, light/dark themes, responsive layouts and reduced motion.
-- `js/theme.js`: system preference and optional localStorage persistence, with storage-failure fallback.
-- `js/script.js`: accessible mobile navigation, current section, selective reveals and footer year.
-- `assets/images/`: original SVG illustrations. These are decorative studies, not completed portfolio projects or photographs of the owner.
-- `assets/icons/favicon.svg`: DK identity.
-- `assets/fonts/`: Cormorant Garamond and Manrope, downloaded from Google Fonts; their SIL Open Font License texts are included.
-- `404.html`: self-contained error page; `/` links correctly from nested nonexistent paths on the custom domain.
-- `CNAME`: existing domain, preserved unchanged.
-- `DESIGN.md`: art direction and content constraints.
+## Project structure
 
-## Replace the portrait
+```text
+.
+├── index.html                 # Main page and metadata
+├── 404.html                   # Bilingual error page
+├── CNAME                      # Custom domain
+├── css/
+│   └── style.css              # Layout, themes, responsiveness and animations
+├── js/
+│   ├── language.js            # Ukrainian translations and language preference
+│   ├── theme.js               # Theme selection and persistence
+│   └── script.js              # Navigation, motion and footer year
+├── assets/
+│   ├── images/                # Original SVG illustrations
+│   ├── icons/                 # Shared DK icon and favicon
+│   └── fonts/                 # Local fonts and their licenses
+├── AGENTS.md                  # Project instructions for coding assistants
+├── DESIGN.md                  # Design concepts and visual direction
+└── README.md
+```
 
-Supply an owner-approved photo, optimized as WebP or AVIF, in `assets/images/`. Replace the `.portrait img` source, set its real width/height, write a factual alt description, and update or remove the illustration caption. The SVG currently shown is explicitly a placeholder, not a likeness. Do not replace it with another person's photo or a generated portrait presented as Daria.
+## Languages and themes
 
-## Add projects
+The UA/EN control switches page copy, accessible labels, document language, title and description metadata. Ukrainian is the initial language when JavaScript runs; its standard HTML language code is `uk`. The selected language is stored under `dk-language` when browser storage is available.
 
-Replace `.project-state` with confirmed work only. Each project should have a factual title, Daria's role, a short description, an optimized image with dimensions and descriptive alt text, and a verified destination. Do not claim outcomes, clients or technical skills without confirmation. The potential rental database project is intentionally not presented as completed work.
+English source text is used as translation keys in `js/language.js`. When changing English copy, update the corresponding translation key and Ukrainian value. Labels generated by navigation, theme and animation logic are maintained in their respective scripts.
 
-## Add contact links
+Theme selection is stored under `dk-theme`. Until a visitor makes a choice, the theme follows the operating system. Both preference mechanisms tolerate unavailable browser storage.
 
-Replace the pending contact paragraph with verified, owner-approved public Email, GitHub, Instagram, Telegram and/or LinkedIn links. Use descriptive link text. Omit services without confirmed URLs. There is no form and no simulated delivery. Prefer same-tab navigation; if opening a new tab, use `rel="noopener noreferrer"`.
+Without JavaScript, the English content and navigation remain available, while script-dependent controls stay hidden.
 
-## Accessibility and behavior
+## Content maintenance
 
-The site includes a skip link, semantic landmarks, visible keyboard focus, localized labels, a menu with Escape support, active section links and a native back-to-top anchor. Content and navigation remain available without JavaScript; script-dependent controls stay hidden. The menu is an expandable navigation region, not a modal. Theme follows the system until a visitor makes an explicit choice. Reduced motion disables smooth scrolling and reveal animations.
+### Portrait
 
-## Publication checklist
+Place an optimized, owner-approved WebP or AVIF image in `assets/images/`. Update `.portrait img` in `index.html`, including the actual dimensions and descriptive alt text. Update the caption and its Ukrainian translation. The existing SVG is an abstract illustration, not a likeness.
 
-This is an unpublished local draft. Obtain the owner's approval for name, student status, interests, tool list, English level, first-person copy and metadata before publication. The owner confirmed third-year study, specialty 122 Computer Science, and the Faculty of Physics and Mathematics at Kamianets-Podilskyi Ivan Ohiienko National University. Programming proficiency, tutoring, completed projects, authentic portrait and public contact details remain unconfirmed.
+### Projects
 
-Only after explicit deployment authorization: commit reviewed files and configure GitHub Pages to serve the repository root on the chosen branch. Keep `CNAME` as `khmeliovska-daria.itkamianets.com`, configure the domain's DNS for GitHub Pages and enable HTTPS when available. Metadata already uses this domain. Root-based 404 navigation assumes this custom-domain deployment; adjust it if hosting under a repository subpath. Python's basic server serves `404.html` directly but does not automatically use it for missing URLs; GitHub Pages does.
+Replace `.project-state` with real portfolio entries. Include a title, role, description, optimized image with dimensions and alt text, and a verified destination. Add Ukrainian translations for the new copy.
 
-No publishing or git push has been performed. See `QA.md` for checks actually run and remaining limits.
+### Contacts
 
-## Language switching
+Replace the contact placeholder with the public links the owner wants to share, such as Email, GitHub, Instagram, Telegram or LinkedIn. Use descriptive text and omit unavailable channels. There is no message-submission backend. If links open a new tab, add `rel="noopener noreferrer"`.
 
-The UA/EN control switches all page copy, accessible labels, document language, title and description metadata. Ukrainian uses the standard `uk` language code; UA is the displayed label. Ukrainian is the initial scripted language, with the visitor’s choice saved under `dk-language` when storage is available. Without JavaScript, the English source document and navigation remain usable. The 404 page shares the language control through a root-relative script path. Translation entries live in `js/language.js`, keyed by English source text; update the matching entry when editing copy. The language switch stays on the same page and preserves menu state and theme; text reflow may change the scroll position.
+### Branding and fonts
 
-The user’s bilingual request supersedes the original English-only project instruction. Education details above were provided directly by the owner.
+Update `assets/icons/favicon.svg` to change the shared DK icon. The site uses Cormorant Garamond and Manrope, distributed with their SIL Open Font License texts in `assets/fonts/`. Keep those license files when redistributing the fonts.
+
+## Accessibility and verification
+
+The implementation includes semantic landmarks, a skip link, visible keyboard focus, localized labels, keyboard-accessible navigation and reduced-motion handling. Content does not depend on reveal animations to become visible.
+
+Browser checks covered responsive widths from 320 to 1920px, language and theme switching, menu behavior, local asset loading and nested 404 navigation. The full-height hero was verified on desktop and mobile. These checks are not a comprehensive accessibility certification, physical-device test or cross-browser audit.
+
+## GitHub Pages
+
+The repository is ready for static hosting without a build step:
+
+1. Publish the reviewed source to the intended GitHub branch.
+2. In **Settings → Pages**, select deployment from that branch and its root folder.
+3. Keep `CNAME` set to `khmeliovska-daria.itkamianets.com` and configure the custom domain's DNS for GitHub Pages.
+4. Enable HTTPS when available and verify the homepage, assets and a nested nonexistent URL.
+
+The canonical URL and social metadata use `https://khmeliovska-daria.itkamianets.com/`. The 404 page uses root-relative links and scripts for this custom-domain setup; adjust them if deploying under a repository subpath.
+
+Python's basic local server lets you open `/404.html` directly but does not use it automatically for missing routes. GitHub Pages serves that file as the custom error page.
